@@ -156,6 +156,7 @@ namespace SiPVLib.UI
                 var canvas = _rootScreen.GetOrAddComponent<Canvas>();
                 canvas.overrideSorting = true;
                 canvas.sortingOrder = (int)ViewLayer.Screen * _sortingOrderPerLayer;
+                _rootScreen.GetOrAddComponent<GraphicRaycaster>();
             }
 
             if (_rootWindow != null)
@@ -163,6 +164,7 @@ namespace SiPVLib.UI
                 var canvas = _rootWindow.GetOrAddComponent<Canvas>();
                 canvas.overrideSorting = true;
                 canvas.sortingOrder = (int)ViewLayer.Window * _sortingOrderPerLayer;
+                _rootWindow.GetOrAddComponent<GraphicRaycaster>();
             }
 
             if (_rootPopup != null)
@@ -170,6 +172,7 @@ namespace SiPVLib.UI
                 var canvas = _rootPopup.GetOrAddComponent<Canvas>();
                 canvas.overrideSorting = true;
                 canvas.sortingOrder = (int)ViewLayer.Popup * _sortingOrderPerLayer;
+                _rootPopup.GetOrAddComponent<GraphicRaycaster>();
             }
 
             if (_rootPopupTop != null)
@@ -177,6 +180,7 @@ namespace SiPVLib.UI
                 var canvas = _rootPopupTop.GetOrAddComponent<Canvas>();
                 canvas.overrideSorting = true;
                 canvas.sortingOrder = (int)ViewLayer.Top * _sortingOrderPerLayer;
+                _rootPopupTop.GetOrAddComponent<GraphicRaycaster>();
             }
 
             if (_rootTutorial != null)
@@ -184,6 +188,7 @@ namespace SiPVLib.UI
                 var canvas = _rootTutorial.GetOrAddComponent<Canvas>();
                 canvas.overrideSorting = true;
                 canvas.sortingOrder = (int)ViewLayer.Tutorial * _sortingOrderPerLayer;
+                _rootTutorial.GetOrAddComponent<GraphicRaycaster>();
             }
         }
 
@@ -288,7 +293,14 @@ namespace SiPVLib.UI
             where T : UIView
         {
             var root        = GetUIRoot(layer);
-            var spawnParams = new SpawnParams { parent = root };
+            var spawnParams = new SpawnParams
+            {
+                parent = root,
+                anchoredPosition = Vector2.zero,
+                anchorMax = Vector2.one,
+                anchorMin = Vector2.zero,
+                sizeDelta = Vector2.zero,
+            };
             var view        = PoolManager.Spawn<T>(uiId, spawnParams);
 
             if (view == null)
