@@ -1,6 +1,9 @@
 # Changelog
 
+## [1.0.2] - 2026-09-01
 
+`ViewConfig`'s editor asset-creation tool now sets its asset via `AssetConfig.CreateWithAsset`
+instead of a direct field assignment, matching the config module's no-public-setter convention.
 
 ## [1.0.1] - 2026-08-02
 

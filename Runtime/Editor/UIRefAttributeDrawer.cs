@@ -58,7 +58,7 @@ namespace SiPVLib.UI.Editor
                 return;
             }
 
-            if (_cachedViewConfig.Prefab == null)
+            if (_cachedViewConfig.Asset == null)
             {
                 EditorGUILayout.HelpBox($"ViewConfig '{viewId}' has no prefab assigned.", MessageType.Error);
                 EditorGUILayout.LabelField(label, new GUIContent(currentValue ?? string.Empty));
@@ -71,7 +71,7 @@ namespace SiPVLib.UI.Editor
             if (_cachedUIIds == null || _cachedUIIds.Count == 0)
             {
                 EditorGUILayout.HelpBox(
-                    $"Prefab '{_cachedViewConfig.Prefab.name}' has no UIBase children with IDs.",
+                    $"Prefab '{_cachedViewConfig.Asset.name}' has no UIBase children with IDs.",
                     MessageType.Warning);
             }
             else
@@ -114,7 +114,7 @@ namespace SiPVLib.UI.Editor
                 EditorGUI.indentLevel++;
                 var okStyle = new GUIStyle(EditorStyles.miniLabel) { normal = { textColor = new Color(0.4f, 0.85f, 0.4f) } };
                 var okIcon  = EditorGUIUtility.IconContent("d_Valid@2x");
-                EditorGUILayout.LabelField(okIcon, new GUIContent($"Found in '{_cachedViewConfig.Prefab.name}'"), okStyle);
+                EditorGUILayout.LabelField(okIcon, new GUIContent($"Found in '{_cachedViewConfig.Asset.name}'"), okStyle);
                 EditorGUI.indentLevel--;
             }
 
@@ -144,9 +144,9 @@ namespace SiPVLib.UI.Editor
             {
                 _cachedViewConfig = ConfigRootRefsEditor.GetConfig<ViewConfig>(viewId);
 
-                if (_cachedViewConfig != null && _cachedViewConfig.Prefab != null)
+                if (_cachedViewConfig != null && _cachedViewConfig.Asset != null)
                 {
-                    var presenters     = _cachedViewConfig.Prefab.GetComponentsInChildren<UIBase>(true);
+                    var presenters     = _cachedViewConfig.Asset.GetComponentsInChildren<UIBase>(true);
                     var typeConstraint = Attribute.UIType;
 
                     if (typeConstraint != null && !typeof(UIBase).IsAssignableFrom(typeConstraint))

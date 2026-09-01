@@ -44,10 +44,9 @@ namespace SiPVLib.UI.Config
                     }
 
                     var poolId = $"View.{go.name}";
-                    var config = CreateInstance<ViewConfig>();
+                    var config = CreateWithAsset<ViewConfig>(go);
 
                     config._id          = poolId;
-                    config._prefab      = go;
                     config._prewarm     = true;
                     config._prewarmSize = 1;
                     config._maxSize     = 1;

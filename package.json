@@ -1,6 +1,6 @@
 {
   "name": "com.sipvlib.ui",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "displayName": "SiPVLib UI",
   "description": "Screen/Window/Popup/Top/Tutorial UI view management behind a single UIManager facade, with views pooled via SiPV.Pool, tuned via SiPV.Config (ViewConfig), and lifecycle (Show/Hide/Complete) broadcasts over SiPV.Event.",
   "unity": "6000.3",
