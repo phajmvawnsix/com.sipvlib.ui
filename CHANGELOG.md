@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.3] - 2026-09-02
+
+`UIRefAttributeDrawer` allocated two `GUIStyle`s and a `ToArray()` of the cached id list on every
+repaint. The styles are now static and lazily built, and the popup's display array is cached
+alongside the id list it comes from.
+
 ## [1.0.2] - 2026-09-01
 
 `ViewConfig`'s editor asset-creation tool now sets its asset via `AssetConfig.CreateWithAsset`

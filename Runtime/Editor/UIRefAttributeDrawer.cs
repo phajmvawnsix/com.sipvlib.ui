@@ -15,12 +15,23 @@ namespace SiPVLib.UI.Editor
     public class UIRefAttributeDrawer : OdinAttributeDrawer<UIRefAttribute, string>
     {
         private List<string> _cachedUIIds;
+        private string[] _cachedUIIdsArray;
         private string _cachedViewId;
         private ViewConfig _cachedViewConfig;
         private bool _showOverride;
 
         private static readonly GUIContent RefreshContent =
             new GUIContent("↻", "Reload component IDs from prefab");
+
+        // DrawPropertyLayout runs per repaint, so these styles are built once rather than per frame.
+        private static GUIStyle _warnStyle;
+        private static GUIStyle _okStyle;
+
+        private static GUIStyle WarnStyle => _warnStyle ??=
+            new GUIStyle(EditorStyles.miniLabel) { normal = { textColor = new Color(1f, 0.75f, 0f) } };
+
+        private static GUIStyle OkStyle => _okStyle ??=
+            new GUIStyle(EditorStyles.miniLabel) { normal = { textColor = new Color(0.4f, 0.85f, 0.4f) } };
 
         protected override void DrawPropertyLayout(GUIContent label)
         {
@@ -83,7 +94,7 @@ namespace SiPVLib.UI.Editor
 
                 currentIndex = _cachedUIIds.IndexOf(currentValue);
 
-                var newIndex = EditorGUILayout.Popup(Mathf.Max(currentIndex, 0), _cachedUIIds.ToArray());
+                var newIndex = EditorGUILayout.Popup(Mathf.Max(currentIndex, 0), _cachedUIIdsArray);
 
                 if (newIndex != currentIndex && newIndex >= 0 && newIndex < _cachedUIIds.Count)
                 {
@@ -101,9 +112,8 @@ namespace SiPVLib.UI.Editor
                 if (currentIndex < 0 && !string.IsNullOrWhiteSpace(currentValue))
                 {
                     EditorGUI.indentLevel++;
-                    var warnStyle = new GUIStyle(EditorStyles.miniLabel) { normal = { textColor = new Color(1f, 0.75f, 0f) } };
                     var warnIcon  = EditorGUIUtility.IconContent("d_console.warnicon.sml");
-                    EditorGUILayout.LabelField(warnIcon, new GUIContent($"'{currentValue}' not found — using custom value"), warnStyle);
+                    EditorGUILayout.LabelField(warnIcon, new GUIContent($"'{currentValue}' not found — using custom value"), WarnStyle);
                     EditorGUI.indentLevel--;
                 }
             }
@@ -112,9 +122,8 @@ namespace SiPVLib.UI.Editor
             if (currentIndex >= 0 && !string.IsNullOrWhiteSpace(currentValue))
             {
                 EditorGUI.indentLevel++;
-                var okStyle = new GUIStyle(EditorStyles.miniLabel) { normal = { textColor = new Color(0.4f, 0.85f, 0.4f) } };
                 var okIcon  = EditorGUIUtility.IconContent("d_Valid@2x");
-                EditorGUILayout.LabelField(okIcon, new GUIContent($"Found in '{_cachedViewConfig.Asset.name}'"), okStyle);
+                EditorGUILayout.LabelField(okIcon, new GUIContent($"Found in '{_cachedViewConfig.Asset.name}'"), OkStyle);
                 EditorGUI.indentLevel--;
             }
 
@@ -168,6 +177,8 @@ namespace SiPVLib.UI.Editor
             {
                 CustomLog.LogError($"[UIRef] Failed to load IDs from '{viewId}': {ex.Message}");
             }
+
+            _cachedUIIdsArray = _cachedUIIds.ToArray();
         }
     }
 }
