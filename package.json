@@ -1,13 +1,17 @@
 {
   "name": "com.sipvlib.ui",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "displayName": "SiPVLib UI",
   "description": "Screen/Window/Popup/Top/Tutorial UI view management behind a single UIManager facade, with views pooled via SiPV.Pool, tuned via SiPV.Config (ViewConfig), and lifecycle (Show/Hide/Complete) broadcasts over SiPV.Event.",
-  "unity": "6000.3",
+  "unity": "2022.3",
   "author": {
     "name": "phajmvawnsix"
   },
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phajmvawnsix/com.sipvlib.ui.git"
+  },
   "keywords": [
     "sipvlib",
     "ui"

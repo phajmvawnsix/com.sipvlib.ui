@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.4] - 2026-09-03
+
+Lower minimum Unity Editor version to 2022.3 LTS (was 6000.3) and add a `repository`
+field to `package.json`, both required for OpenUPM registry submission.
+
 ## [1.0.3] - 2026-09-02
 
 `UIRefAttributeDrawer` allocated two `GUIStyle`s and a `ToArray()` of the cached id list on every
