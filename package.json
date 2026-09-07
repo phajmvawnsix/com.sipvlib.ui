@@ -1,6 +1,6 @@
 {
   "name": "com.sipvlib.ui",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "displayName": "SiPVLib UI",
   "description": "Screen/Window/Popup/Top/Tutorial UI view management behind a single UIManager facade, with views pooled via SiPV.Pool, tuned via SiPV.Config (ViewConfig), and lifecycle (Show/Hide/Complete) broadcasts over SiPV.Event.",
   "unity": "2022.3",
@@ -17,11 +17,11 @@
     "ui"
   ],
   "dependencies": {
-    "com.sipvlib.config": "https://github.com/phajmvawnsix/com.sipvlib.config.git",
-    "com.sipvlib.debugging": "https://github.com/phajmvawnsix/com.sipvlib.debugging.git",
-    "com.sipvlib.event": "https://github.com/phajmvawnsix/com.sipvlib.event.git",
-    "com.sipvlib.pool": "https://github.com/phajmvawnsix/com.sipvlib.pool.git",
-    "com.sipvlib.utilities": "https://github.com/phajmvawnsix/com.sipvlib.utilities.git",
-    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask"
+    "com.sipvlib.config": "1.2.3",
+    "com.sipvlib.debugging": "1.1.1",
+    "com.sipvlib.event": "1.1.2",
+    "com.sipvlib.pool": "1.0.3",
+    "com.sipvlib.utilities": "2.0.2",
+    "com.cysharp.unitask": "2.5.11"
   }
 }
