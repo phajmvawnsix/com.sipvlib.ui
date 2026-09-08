@@ -1,9 +1,14 @@
 ﻿using System;
+using UnityEngine;
 
 namespace SiPVLib.UI
 {
+    /// <summary>
+    /// Derives from <see cref="PropertyAttribute"/> (a plain UnityEngine, not UnityEditor, type) —
+    /// required for <see cref="UnityEditor.PropertyDrawer.attribute"/> to resolve to this type.
+    /// </summary>
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
-    public class UIRefAttribute : Attribute
+    public class UIRefAttribute : PropertyAttribute
     {
         public string ViewFieldName { get; }
 

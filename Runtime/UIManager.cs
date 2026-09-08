@@ -6,11 +6,9 @@ using SiPVLib.Debugging;
 using SiPVLib.Pool;
 using SiPVLib.UI.BaseTypes;
 using SiPVLib.UI.Component;
+using Alchemy.Inspector;
 using SiPVLib.Utilities;
 using SiPVLib.Utilities.Extensions;
-#if ODIN_INSPECTOR
-using Sirenix.OdinInspector;
-#endif
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -73,19 +71,11 @@ namespace SiPVLib.UI
         [SerializeField] private int _sortingOrderPerLayer = 100;
         [SerializeField] private GameObject _splashUI;
 
-#if ODIN_INSPECTOR
         [SerializeField, ReadOnly] private UIView _activeScreen;
         [SerializeField, ReadOnly] private List<UIView> _activeWindows;
         [SerializeField, ReadOnly] private List<UIView> _activePopups;
         [SerializeField, ReadOnly] private List<UIView> _activeTopPopups;
         [SerializeField, ReadOnly] private List<UIView> _activeTutorialPopups;
-#else
-        [SerializeField] private UIView _activeScreen;
-        [SerializeField] private List<UIView> _activeWindows;
-        [SerializeField] private List<UIView> _activePopups;
-        [SerializeField] private List<UIView> _activeTopPopups;
-        [SerializeField] private List<UIView> _activeTutorialPopups;
-#endif
 
         private Transform _rootScreen;
         private Transform _rootWindow;

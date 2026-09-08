@@ -1,6 +1,6 @@
 {
   "name": "com.sipvlib.ui",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "displayName": "SiPVLib UI",
   "description": "Screen/Window/Popup/Top/Tutorial UI view management behind a single UIManager facade, with views pooled via SiPV.Pool, tuned via SiPV.Config (ViewConfig), and lifecycle (Show/Hide/Complete) broadcasts over SiPV.Event.",
   "unity": "2022.3",
@@ -22,6 +22,7 @@
     "com.sipvlib.event": "1.1.2",
     "com.sipvlib.pool": "1.0.3",
     "com.sipvlib.utilities": "2.0.2",
-    "com.cysharp.unitask": "2.5.11"
+    "com.cysharp.unitask": "2.5.11",
+    "com.annulusgames.alchemy": "2.1.1"
   }
 }

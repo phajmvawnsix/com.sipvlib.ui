@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.0] - 2026-09-08
+
+Odin Inspector is no longer required. UIRefAttributeDrawer is rewritten as a plain PropertyDrawer; UIRefAttribute now derives from UnityEngine.PropertyAttribute (required for CustomPropertyDrawer resolution). UIManager's read-only debug fields now use Alchemy (com.annulusgames.alchemy) instead of Sirenix.OdinInspector.
+
 ## [1.0.5] - 2026-09-03
 
 Pin com.sipvlib.config/debugging/event/pool/utilities and com.cysharp.unitask to semver versions instead of git URLs, so this package installs cleanly via the OpenUPM registry.
